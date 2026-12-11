@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guest start</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0D0F1F}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+  .app-root{--bg:#0F1113;--text:#F2F4F5;--surface:#181B1E;--surface2:#22262A;--border:rgba(255,255,255,.09);--muted:#8E979E;--gold:#2BB5A0;--purple:#2BB5A0;--blue:#5B9DFF;--green:#34E3A5;--red:#FF5C8A;--navbg:#14171A;--glow:rgba(43,181,160,.3);--xp:#E9B44C;}
+  .app-root[data-theme="light"]{--bg:#F3F5F6;--text:#14181B;--surface:#FFFFFF;--surface2:#E9EDEF;--border:rgba(0,0,0,.09);--muted:#667078;--gold:#0E8F7D;--purple:#0E8F7D;--blue:#2F5FC4;--green:#0F9F6E;--red:#D6336C;--navbg:#FFFFFF;--glow:rgba(14,143,125,.22);--xp:#B7791F;}
+  .app-root{background:var(--bg)!important;}
+
+
+  .app-root[data-theme="light"] [style*="color: var(--gold)"]{text-shadow:none;}
+
+  .app-root[data-theme="light"] [style*="color: rgb(244, 244, 248)"]:not([style*="background: var(--gold);"]):not([style*="linear-gradient"]){color:var(--text)!important;}
+  .app-root[data-theme="light"] [style*="color: rgb(148, 153, 183)"]{color:var(--muted)!important;}
+  .app-root[data-theme="light"] [style*="color: rgb(255, 255, 255)"]:not([style*="background: var(--gold);"]):not([style*="linear-gradient"]):not([style*="position: absolute"]){color:var(--text);}
+  .app-root[data-theme="light"] [style*="color: rgb(217, 211, 255)"]{color:var(--text)!important;}
+  .app-root[data-theme="light"] [style*="background: rgb(32, 36, 61)"]{background:var(--surface2)!important;}
+  .app-root[data-theme="light"] .lcmap{--mapbg:#E8ECEE;--blk:#ffffff;--sh1:#C9D1D6;--road:#D3DADE;--lane:#fff;--water:#b8dcff;--water2:#8cc3f5;--shore:#6aaeea;--wave:#fff;--park:#c3ecd8;--tree:#4cc08f;--zlab:#2F5FC4}
+  .app-root[data-theme="light"] .lcmap .glass{background:rgba(255,255,255,.78);color:#1A1033;border-color:rgba(43,181,160,.25)}
+.app-root{width:390px;height:844px;box-sizing:border-box;background-color:var(--bg);color:var(--text);font-family:'Inter',sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.navbar{position:relative;flex-shrink:0;background:var(--navbg);backdrop-filter:blur(20px);border-top:1px solid var(--border)}
+.glass{background:var(--surface);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(4,0,18,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+.btn{border:0;border-radius:999px;padding:14px 22px;font-family:'Space Grotesk';font-weight:700;font-size:14px;width:100%}
+.pri{background:linear-gradient(135deg,#5FD0BD,#2BB5A0 52%,#1F9C89);color:#fff;box-shadow:0 6px 22px var(--glow)}
+.sec{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.ttl{font-family:'Space Grotesk';font-weight:700}.mut{color:var(--muted)}
+.hdr{padding:28px 20px 10px;display:flex;align-items:center;gap:14px;flex-shrink:0}
+.body{flex:1;overflow-y:auto;padding:10px 20px 20px;display:flex;flex-direction:column;gap:16px}.body::-webkit-scrollbar{display:none}
+.seg{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px;flex-shrink:0}
+.seg button{flex:1;border:0;border-radius:999px;padding:6px 4px;font-size:10.5px;font-weight:600;background:transparent;color:var(--muted)}
+.seg button.on{background:var(--gold);color:#fff}
+.chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:600}
+.chip.on{background:var(--gold);color:#fff;border-color:transparent}
+.tagp{display:inline-block;font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(43,181,160,.18);color:var(--gold)}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.5);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/*LC-LIGHT2 soft luminous light palette*/
+.app-root[data-theme="light"]{--bg:#F5FAFF;--text:#0F172A;--surface:#FFFFFF;--s2:#EAF3FC;--surface2:#EAF3FC;--line:#DCEBFA;--border:#DCEBFA;--muted:#475569;--pu:#0D9488;--pu2:#14B8A6;--purple:#0D9488;--navbg:#FFFFFF;--nav:#FFFFFF;--green:#10B981;--coral:#FF6B4A;--glow:rgba(20,184,166,.30);--blue:#2F7DD1;--gold:#0D9488;--xp:#FBBF24;background:linear-gradient(180deg,#E9F4FF 0%,#F5FAFF 45%,#FFFFFF 100%) !important;color:#0F172A}
+.app-root[data-theme="light"] .card,.app-root[data-theme="light"] .h-card,.app-root[data-theme="light"] .h-more,.app-root[data-theme="light"] .mc,.app-root[data-theme="light"] .glass,.app-root[data-theme="light"] .ex-t,.app-root[data-theme="light"] .vr,.app-root[data-theme="light"] .tr-b,.app-root[data-theme="light"] .tr-empty,.app-root[data-theme="light"] .tr-of,.app-root[data-theme="light"] .tr-ok,.app-root[data-theme="light"] .tr-v,.app-root[data-theme="light"] .wl-o,.app-root[data-theme="light"] .pf-sheet{background:#FFFFFF;border-color:#DCEBFA;box-shadow:0 8px 26px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.04)}
+.app-root[data-theme="light"] .btn.p,.app-root[data-theme="light"] .chp.on,.app-root[data-theme="light"] .h-btn,.app-root[data-theme="light"] .h-ck.on,.app-root[data-theme="light"] .mp-l,.app-root[data-theme="light"] .pf-x,.app-root[data-theme="light"] .tab.on,.app-root[data-theme="light"] .tr-btn.p,.app-root[data-theme="light"] .pf-plus,.app-root[data-theme="light"] .ok-ring{background:linear-gradient(135deg,#0D9488,#14B8A6);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(20,184,166,.28)}
+.app-root[data-theme="light"] .lvl{background:conic-gradient(#0D9488,#10B981 71%,#E1EEFB 0);box-shadow:0 0 30px rgba(20,184,166,.30)}
+.app-root[data-theme="light"] .bar{background:#E1EEFB}.app-root[data-theme="light"] .bar i,.app-root[data-theme="light"] .ok-fill{background:linear-gradient(90deg,#0D9488,#14B8A6 60%,#10B981);box-shadow:0 0 12px rgba(20,184,166,.4)}
+.app-root[data-theme="light"] .h-xp,.app-root[data-theme="light"] .h-mt{color:#0D9488;background:rgba(20,184,166,.12)}
+.app-root[data-theme="light"] svg [fill="#FF8A3D"]{fill:#FF6B4A}
+.app-root[data-theme="light"] a[href="Scan.dc.html"][style*="border-radius:999px"]{background:linear-gradient(135deg,#14B8A6,#10B981) !important;color:#fff !important;box-shadow:0 10px 28px rgba(16,185,129,.45),0 0 0 6px rgba(20,184,166,.14) !important}
+.app-root[data-theme="light"] .nv.qr{background:linear-gradient(135deg,#14B8A6,#10B981);color:#fff;box-shadow:0 8px 22px rgba(16,185,129,.35)}
+.app-root[data-theme="light"] .mp,.app-root[data-theme="light"] .mp-map{--mp-land:#E3F0FB;--mp-blk:#F5FAFF;--mp-road:#CFE3F5;--mp-lane:#fff}
+</style></head><body>
+<div class="app-root" id="r"><div style="position:relative;height:300px;flex-shrink:0;background:url(cover1.jpg) center/cover"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,4,15,.2),var(--bg))"></div><div style="position:absolute;top:26px;left:20px;display:flex;align-items:center;gap:10px"><span class="ttl" style="font-size:17px;color:#fff">LootCity</span><span class="tagp" style="background:rgba(255,255,255,.2);color:#fff">Opened in your browser</span></div></div>
+<div class="body" style="margin-top:-70px;position:relative;gap:14px"><div><div class="mut" style="font-size:12px">You scanned the poster at</div><div class="ttl" style="font-size:26px;line-height:1.1">Corniche Perks Café</div><div class="mut" style="font-size:12.5px;margin-top:4px">Café · Al Shati District, Jeddah</div></div>
+<div style="display:flex;gap:10px"><div class="glass" style="flex:1;padding:12px;text-align:center"><div class="ttl" style="font-size:17px;color:var(--gold)">+25 XP</div><div class="mut" style="font-size:10.5px">per check-in</div></div><div class="glass" style="flex:1;padding:12px;text-align:center"><div class="ttl" style="font-size:17px;color:var(--gold)">1 in 5</div><div class="mut" style="font-size:10.5px">card drop</div></div><div class="glass" style="flex:1;padding:12px;text-align:center"><div class="ttl" style="font-size:17px;color:var(--gold)">-10%</div><div class="mut" style="font-size:10.5px">first drink</div></div></div>
+<div class="glass" style="padding:14px;font-size:12.5px;line-height:1.55"><b>No app to install.</b><div class="mut">Check in right now as a guest. Create a free account later to keep your cards, XP and trades.</div></div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><a class="btn pri" href="CheckIn.dc.html" style="text-align:center;box-sizing:border-box">Check in as guest</a><a class="btn sec" href="CreateAccount.dc.html" style="text-align:center;box-sizing:border-box">Create free account</a><div class="mut" style="font-size:10.5px;text-align:center">Guests can check in once and browse venues. Trading needs an account.</div></div></div></div>
+<script>try{document.getElementById('r').setAttribute('data-theme',localStorage.getItem('lootcity-theme')||'dark')}catch(e){document.getElementById('r').setAttribute('data-theme','dark')}
+</script></body></html>

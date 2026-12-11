@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Friends</title>
+<script src="./react.js"></script>
+<script src="./react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+  body{margin:0}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;}
+  input{font-family:inherit;}
+  input::placeholder{color:#5A6080;}
+  input:focus{outline:2px solid var(--gold);outline-offset:1px;}
+  ::-webkit-scrollbar{display:none}
+  .app-root{--bg:#0F1113;--text:#F2F4F5;--surface:#181B1E;--surface2:#22262A;--border:rgba(255,255,255,.09);--muted:#8E979E;--gold:#2BB5A0;--purple:#2BB5A0;--blue:#5B9DFF;--green:#34E3A5;--red:#FF5C8A;--navbg:#14171A;--glow:rgba(43,181,160,.3);--xp:#E9B44C;}
+  .app-root[data-theme="light"]{--bg:#F3F5F6;--text:#14181B;--surface:#FFFFFF;--surface2:#E9EDEF;--border:rgba(0,0,0,.09);--muted:#667078;--gold:#0E8F7D;--purple:#0E8F7D;--blue:#2F5FC4;--green:#0F9F6E;--red:#D6336C;--navbg:#FFFFFF;--glow:rgba(14,143,125,.22);--xp:#B7791F;}
+
+    /* neon purple glass / HUD theme */
+  .app-root{background:var(--bg)!important;}
+
+  [style*="background: var(--surface);"]{}
+
+
+  [style*="background: var(--gold);"]{color:#04201C!important;}
+  .app-root[data-theme="light"] [style*="background: var(--gold);"]{color:#fff!important;}
+  [style*="linear-gradient(90deg, var(--gold)"]{background:var(--gold)!important;}
+
+  .app-root[data-theme="light"] [style*="color: var(--gold)"]{text-shadow:none;}
+  [style*="background: rgb(18, 20, 42)"]{background:var(--navbg)!important;border-top:1px solid var(--border)!important;}
+
+  [href="Scan.dc.html"][style*="top: -26px"]{background:var(--gold)!important;color:#04201C!important;box-shadow:0 8px 22px var(--glow)!important;}
+
+  .app-root[data-theme="light"] [style*="color: rgb(244, 244, 248)"]:not([style*="background: var(--gold);"]):not([style*="linear-gradient"]){color:var(--text)!important;}
+  .app-root[data-theme="light"] [style*="color: rgb(148, 153, 183)"]{color:var(--muted)!important;}
+  .app-root[data-theme="light"] [style*="color: rgb(255, 255, 255)"]:not([style*="background: var(--gold);"]):not([style*="linear-gradient"]):not([style*="position: absolute"]){color:var(--text);}
+  .app-root[data-theme="light"] [style*="color: rgb(217, 211, 255)"]{color:var(--text)!important;}
+  .app-root[data-theme="light"] [style*="background: rgb(32, 36, 61)"]{background:var(--surface2)!important;}
+  @keyframes lcfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes lcshine{0%{opacity:.45}50%{opacity:1}100%{opacity:.45}}
+  .lc-float{animation:lcfloat 4.2s ease-in-out infinite}
+  .lc-pulse{animation:lcshine 2.6s ease-in-out infinite}
+</style>
+<style>/*LC-NOSB*/*{scrollbar-width:none}*::-webkit-scrollbar{display:none}/*LC-LIGHT2 soft luminous light palette*/
+.app-root[data-theme="light"]{--bg:#F5FAFF;--text:#0F172A;--surface:#FFFFFF;--s2:#EAF3FC;--surface2:#EAF3FC;--line:#DCEBFA;--border:#DCEBFA;--muted:#475569;--pu:#0D9488;--pu2:#14B8A6;--purple:#0D9488;--navbg:#FFFFFF;--nav:#FFFFFF;--green:#10B981;--coral:#FF6B4A;--glow:rgba(20,184,166,.30);--blue:#2F7DD1;--gold:#0D9488;--xp:#FBBF24;background:linear-gradient(180deg,#E9F4FF 0%,#F5FAFF 45%,#FFFFFF 100%) !important;color:#0F172A}
+.app-root[data-theme="light"] .card,.app-root[data-theme="light"] .h-card,.app-root[data-theme="light"] .h-more,.app-root[data-theme="light"] .mc,.app-root[data-theme="light"] .glass,.app-root[data-theme="light"] .ex-t,.app-root[data-theme="light"] .vr,.app-root[data-theme="light"] .tr-b,.app-root[data-theme="light"] .tr-empty,.app-root[data-theme="light"] .tr-of,.app-root[data-theme="light"] .tr-ok,.app-root[data-theme="light"] .tr-v,.app-root[data-theme="light"] .wl-o,.app-root[data-theme="light"] .pf-sheet{background:#FFFFFF;border-color:#DCEBFA;box-shadow:0 8px 26px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.04)}
+.app-root[data-theme="light"] .btn.p,.app-root[data-theme="light"] .chp.on,.app-root[data-theme="light"] .h-btn,.app-root[data-theme="light"] .h-ck.on,.app-root[data-theme="light"] .mp-l,.app-root[data-theme="light"] .pf-x,.app-root[data-theme="light"] .tab.on,.app-root[data-theme="light"] .tr-btn.p,.app-root[data-theme="light"] .pf-plus,.app-root[data-theme="light"] .ok-ring{background:linear-gradient(135deg,#0D9488,#14B8A6);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(20,184,166,.28)}
+.app-root[data-theme="light"] .lvl{background:conic-gradient(#0D9488,#10B981 71%,#E1EEFB 0);box-shadow:0 0 30px rgba(20,184,166,.30)}
+.app-root[data-theme="light"] .bar{background:#E1EEFB}.app-root[data-theme="light"] .bar i,.app-root[data-theme="light"] .ok-fill{background:linear-gradient(90deg,#0D9488,#14B8A6 60%,#10B981);box-shadow:0 0 12px rgba(20,184,166,.4)}
+.app-root[data-theme="light"] .h-xp,.app-root[data-theme="light"] .h-mt{color:#0D9488;background:rgba(20,184,166,.12)}
+.app-root[data-theme="light"] svg [fill="#FF8A3D"]{fill:#FF6B4A}
+.app-root[data-theme="light"] a[href="Scan.dc.html"][style*="border-radius:999px"]{background:linear-gradient(135deg,#14B8A6,#10B981) !important;color:#fff !important;box-shadow:0 10px 28px rgba(16,185,129,.45),0 0 0 6px rgba(20,184,166,.14) !important}
+.app-root[data-theme="light"] .nv.qr{background:linear-gradient(135deg,#14B8A6,#10B981);color:#fff;box-shadow:0 8px 22px rgba(16,185,129,.35)}
+.app-root[data-theme="light"] .mp,.app-root[data-theme="light"] .mp-map{--mp-land:#E3F0FB;--mp-blk:#F5FAFF;--mp-road:#CFE3F5;--mp-lane:#fff}
+</style>
+</helmet>
+<div class="app-root" data-theme="{{theme}}" style="width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;display:flex;flex-direction:column;overflow:hidden;">
+
+  <div style="padding:28px 20px 6px;display:flex;align-items:center;gap:14px;flex-shrink:0;">
+    <a href="Profile.dc.html" style="color:var(--muted);display:flex;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <span style="font-family:'Space Grotesk';font-weight:600;font-size:17px;">Friends</span>
+  <span style="margin-left:auto;display:flex;"><svg width="44" height="44" viewBox="20 20 216 216" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;display:block;"><g color="#2BB5A0" fill="#2BB5A0"><g transform="translate(46 46) rotate(-4) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path fill-rule="evenodd" d="M12 22s7-7.5 7-13a7 7 0 10-14 0c0 5.5 7 13 7 13zm0-16a3 3 0 110 6 3 3 0 010-6z"/></g><g transform="translate(46 87) rotate(3) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path fill-rule="evenodd" d="M7 2.5h10a2 2 0 012 2v15a2 2 0 01-2 2H7a2 2 0 01-2-2v-15a2 2 0 012-2zm5 5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></g><g transform="translate(46 128) rotate(-3) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path fill-rule="evenodd" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 5l1.5 3.1 3.4.5-2.5 2.4.6 3.4L12 14.8l-3 1.6.6-3.4-2.5-2.4 3.4-.5z"/></g><g transform="translate(46 169) rotate(4) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M4 9h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M17 10.5h1.5a2.5 2.5 0 010 5H16.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 3.2c-1 1 1 2 0 3.2M12 3.2c-1 1 1 2 0 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g transform="translate(46 210) rotate(-2) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M7 3h10v5a5 5 0 01-10 0z"/><path d="M7 5H4.5a3 3 0 003 4M17 5h2.5a3 3 0 01-3 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M11 13h2v4h-2zM8 18.5h8v2.5H8z"/></g><g transform="translate(87 210) rotate(3) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M7 3h10l4 5H3z"/><path d="M3 8h18l-9 13z" fill-opacity=".8"/></g><g transform="translate(128 210) rotate(-4) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></g><g transform="translate(169 210) rotate(4) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path fill-rule="evenodd" d="M3 7a2 2 0 012-2h14a2 2 0 012 2v2.5a2.5 2.5 0 000 5V17a2 2 0 01-2 2H5a2 2 0 01-2-2v-2.5a2.5 2.5 0 000-5zm11 .5v2h1.5v-2zm0 3.5v2h1.5v-2zm0 3.5v2h1.5v-2z"/></g><g transform="translate(210 210) rotate(-3) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M3 11V9.5A5.5 5.5 0 018.5 4h7A5.5 5.5 0 0121 9.5V11z"/><path d="M3 12.5h18V19a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><rect x="10.3" y="10" width="3.4" height="5" rx=".9" fill="#0F1113" style="fill:var(--bg,#0F1113)"/></g></g></svg></span></div>
+
+  <div style="flex:1;overflow-y:auto;padding:14px 20px 20px;display:flex;flex-direction:column;gap:22px;">
+
+    <div>
+      <div style="color:var(--muted);font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;padding:0 2px;">Add a friend</div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+        <input type="text" placeholder="Search by name, alias, or invite code" style="width:100%;box-sizing:border-box;background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:11px 13px;color:#F4F4F8;font-size:13px;">
+        <sc-if value="{{showAddButton}}" hint-placeholder-val="{{true}}">
+        <button onClick="{{sendRequest}}" style="width:100%;background:var(--gold);color:#171A2E;font-weight:700;font-size:13.5px;padding:11px;border-radius:11px;border:none;">Send friend request</button>
+        </sc-if>
+        <sc-if value="{{showAddSent}}" hint-placeholder-val="{{false}}">
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;color:var(--green);font-size:12.5px;font-weight:600;padding:3px 0;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+          Friend request sent
+        </div>
+        </sc-if>
+        <div style="height:1px;background:var(--border);"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="font-size:12px;color:var(--muted);">Your invite code</div>
+            <div style="font-family:'Space Grotesk';font-weight:700;font-size:15px;letter-spacing:0.04em;margin-top:2px;">LC-NAFISA92</div>
+          </div>
+          <button onClick="{{copyCode}}" style="background:var(--surface2);border:1px solid var(--border);color:{{copyColor}};font-size:12px;font-weight:600;padding:8px 14px;border-radius:999px;">{{copyLabel}}</button>
+        </div>
+      </div>
+    </div>
+
+    <sc-if value="{{showRequestsSection}}" hint-placeholder-val="{{true}}">
+    <div>
+      <div style="color:var(--muted);font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;padding:0 2px;">Requests</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+
+        <sc-if value="{{showReq1}}" hint-placeholder-val="{{true}}">
+        <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;">
+          <div style="width:38px;height:38px;flex-shrink:0;"><svg class="avt" width="38" height="38" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="sara avatar"><defs><clipPath id="a6"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#a6)"><rect width="100" height="100" fill="#C9B6F2"/><circle cx="50" cy="50" r="46" fill="#fff" opacity=".12"/><path d="M30 48c-2-22 8-32 20-32s22 10 20 32l2 30H28z" fill="#1E1410"/><path d="M18 100c2-20 14-27 32-27s30 7 32 27z" fill="#2F7D6D"/><rect x="43" y="62" width="14" height="14" fill="#D6A67D"/><ellipse cx="50" cy="46" rx="17" ry="19" fill="#D6A67D"/><circle cx="43.5" cy="46" r="2" fill="#2A1B14"/><circle cx="56.5" cy="46" r="2" fill="#2A1B14"/><path d="M44 55q6 5 12 0" stroke="#7A3B2A" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="38" cy="52" r="3" fill="#F28B82" opacity=".35"/><circle cx="62" cy="52" r="3" fill="#F28B82" opacity=".35"/><path d="M32 46c-1-14 8-22 18-22s19 8 18 22c-4-7-9-10-18-10s-14 3-18 10z" fill="#1E1410"/></g></svg></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:13px;">Sara Mansour</div>
+            <div style="color:var(--muted);font-size:11px;">@sara.m</div>
+          </div>
+          <button onClick="{{acceptReq1}}" style="background:var(--gold);color:#171A2E;border:none;font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:999px;flex-shrink:0;">Accept</button>
+          <button onClick="{{declineReq1}}" style="background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:11.5px;font-weight:600;padding:7px 12px;border-radius:999px;flex-shrink:0;">Decline</button>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{showReq2}}" hint-placeholder-val="{{true}}">
+        <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;">
+          <div style="width:38px;height:38px;flex-shrink:0;"><svg class="avt" width="38" height="38" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="omar avatar"><defs><clipPath id="a7"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#a7)"><rect width="100" height="100" fill="#88D0C0"/><circle cx="50" cy="50" r="46" fill="#fff" opacity=".12"/><path d="M18 100c2-20 14-27 32-27s30 7 32 27z" fill="#B5383E"/><rect x="43" y="62" width="14" height="14" fill="#C48A5E"/><ellipse cx="50" cy="46" rx="17" ry="19" fill="#C48A5E"/><circle cx="43.5" cy="46" r="2" fill="#2A1B14"/><circle cx="56.5" cy="46" r="2" fill="#2A1B14"/><path d="M44 55q6 5 12 0" stroke="#7A3B2A" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="38" cy="52" r="3" fill="#F28B82" opacity=".35"/><circle cx="62" cy="52" r="3" fill="#F28B82" opacity=".35"/><path d="M34 52c0 14 7 20 16 20s16-6 16-20c-3 6-8 8-16 8s-13-2-16-8z" fill="#1B120D" opacity=".92"/><path d="M44 60q6 4 12 0" stroke="#7A3B2A" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M32 44c-2-16 8-24 18-24s20 8 18 24c-4-6-8-9-18-9s-14 3-18 9z" fill="#1B120D"/></g></svg></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:13px;">Omar Khoury</div>
+            <div style="color:var(--muted);font-size:11px;">@omar.k</div>
+          </div>
+          <button onClick="{{acceptReq2}}" style="background:var(--gold);color:#171A2E;border:none;font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:999px;flex-shrink:0;">Accept</button>
+          <button onClick="{{declineReq2}}" style="background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:11.5px;font-weight:600;padding:7px 12px;border-radius:999px;flex-shrink:0;">Decline</button>
+        </div>
+        </sc-if>
+
+      </div>
+    </div>
+    </sc-if>
+
+    <div>
+      <div style="color:var(--muted);font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;padding:0 2px;">Your friends · 12</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+
+        <sc-if value="{{showF1}}" hint-placeholder-val="{{true}}">
+        <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;">
+          <div style="width:38px;height:38px;flex-shrink:0;"><svg class="avt" width="38" height="38" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="basma avatar"><defs><clipPath id="a8"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#a8)"><rect width="100" height="100" fill="#F2A65A"/><circle cx="50" cy="50" r="46" fill="#fff" opacity=".12"/><path d="M22 100c0-26 8-40 28-40s28 14 28 40z" fill="#C7516E"/><path d="M28 48a22 26 0 0144 0v14a22 26 0 01-44 0z" fill="#C7516E"/><path d="M18 100c2-20 14-27 32-27s30 7 32 27z" fill="#7A2E45"/><rect x="43" y="62" width="14" height="14" fill="#D9A06E"/><ellipse cx="50" cy="46" rx="17" ry="19" fill="#D9A06E"/><circle cx="43.5" cy="46" r="2" fill="#2A1B14"/><circle cx="56.5" cy="46" r="2" fill="#2A1B14"/><path d="M44 55q6 5 12 0" stroke="#7A3B2A" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="38" cy="52" r="3" fill="#F28B82" opacity=".35"/><circle cx="62" cy="52" r="3" fill="#F28B82" opacity=".35"/><path d="M33 44a17 20 0 0134 0c-8-3-14-9-17-14-3 5-9 11-17 14z" fill="#C7516E"/><path d="M31 50a19 21 0 003 12c-3-10-1-22 4-30-6 4-7 12-7 18z" fill="#C7516E"/></g></svg></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:13px;">Basma Khalil</div>
+            <div style="color:var(--muted);font-size:11px;">@basma.k</div>
+          </div>
+          <button onClick="{{removeF1}}" style="background:none;border:none;color:var(--muted);font-size:11.5px;font-weight:600;padding:4px;">Remove</button>
+          <button onClick="{{blockF1}}" style="background:none;border:none;color:var(--red);font-size:11.5px;font-weight:600;padding:4px;">Block</button>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{showF2}}" hint-placeholder-val="{{true}}">
+        <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;">
+          <div style="width:38px;height:38px;flex-shrink:0;"><svg class="avt" width="38" height="38" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="layla avatar"><defs><clipPath id="a9"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#a9)"><rect width="100" height="100" fill="#9AD1F5"/><circle cx="50" cy="50" r="46" fill="#fff" opacity=".12"/><circle cx="50" cy="20" r="9" fill="#6B3A1E"/><path d="M18 100c2-20 14-27 32-27s30 7 32 27z" fill="#F2C14E"/><rect x="43" y="62" width="14" height="14" fill="#F0C5A0"/><ellipse cx="50" cy="46" rx="17" ry="19" fill="#F0C5A0"/><circle cx="43.5" cy="46" r="2" fill="#2A1B14"/><circle cx="56.5" cy="46" r="2" fill="#2A1B14"/><path d="M44 55q6 5 12 0" stroke="#7A3B2A" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="38" cy="52" r="3" fill="#F28B82" opacity=".35"/><circle cx="62" cy="52" r="3" fill="#F28B82" opacity=".35"/><path d="M32 46c-2-18 8-26 18-26s20 8 18 26c-3-8-8-12-18-12s-15 4-18 12z" fill="#6B3A1E"/></g></svg></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:13px;">Nafisa Mahmud</div>
+            <div style="color:var(--muted);font-size:11px;">@nafisa.m</div>
+          </div>
+          <button onClick="{{removeF2}}" style="background:none;border:none;color:var(--muted);font-size:11.5px;font-weight:600;padding:4px;">Remove</button>
+          <button onClick="{{blockF2}}" style="background:none;border:none;color:var(--red);font-size:11.5px;font-weight:600;padding:4px;">Block</button>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{showF3}}" hint-placeholder-val="{{true}}">
+        <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;">
+          <div style="width:38px;height:38px;flex-shrink:0;"><svg class="avt" width="38" height="38" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="yousef avatar"><defs><clipPath id="a10"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#a10)"><rect width="100" height="100" fill="#5B9DFF"/><circle cx="50" cy="50" r="46" fill="#fff" opacity=".12"/><path d="M18 100c2-20 14-27 32-27s30 7 32 27z" fill="#23314F"/><rect x="43" y="62" width="14" height="14" fill="#C98F5E"/><ellipse cx="50" cy="46" rx="17" ry="19" fill="#C98F5E"/><circle cx="43.5" cy="46" r="2" fill="#2A1B14"/><circle cx="56.5" cy="46" r="2" fill="#2A1B14"/><path d="M44 55q6 5 12 0" stroke="#7A3B2A" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="38" cy="52" r="3" fill="#F28B82" opacity=".35"/><circle cx="62" cy="52" r="3" fill="#F28B82" opacity=".35"/><path d="M34 52c0 14 7 20 16 20s16-6 16-20c-3 6-8 8-16 8s-13-2-16-8z" fill="#1C1410" opacity=".92"/><path d="M44 60q6 4 12 0" stroke="#7A3B2A" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M32 44c-2-16 8-24 18-24s20 8 18 24c-4-6-8-9-18-9s-14 3-18 9z" fill="#1C1410"/></g></svg></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:13px;">Yousef Jubili</div>
+            <div style="color:var(--muted);font-size:11px;">@yousef.j</div>
+          </div>
+          <button onClick="{{removeF3}}" style="background:none;border:none;color:var(--muted);font-size:11.5px;font-weight:600;padding:4px;">Remove</button>
+          <button onClick="{{blockF3}}" style="background:none;border:none;color:var(--red);font-size:11.5px;font-weight:600;padding:4px;">Block</button>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{showF4}}" hint-placeholder-val="{{true}}">
+        <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;">
+          <div style="width:38px;height:38px;flex-shrink:0;"><svg class="avt" width="38" height="38" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="mohammed avatar"><defs><clipPath id="a11"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#a11)"><rect width="100" height="100" fill="#E9B44C"/><circle cx="50" cy="50" r="46" fill="#fff" opacity=".12"/><path d="M18 100c2-20 14-27 32-27s30 7 32 27z" fill="#2D6A4F"/><rect x="43" y="62" width="14" height="14" fill="#B97A4B"/><ellipse cx="50" cy="46" rx="17" ry="19" fill="#B97A4B"/><circle cx="43.5" cy="46" r="2" fill="#2A1B14"/><circle cx="56.5" cy="46" r="2" fill="#2A1B14"/><path d="M44 55q6 5 12 0" stroke="#7A3B2A" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="38" cy="52" r="3" fill="#F28B82" opacity=".35"/><circle cx="62" cy="52" r="3" fill="#F28B82" opacity=".35"/><path d="M34 52c0 14 7 20 16 20s16-6 16-20c-3 6-8 8-16 8s-13-2-16-8z" fill="#150E0A" opacity=".92"/><path d="M44 60q6 4 12 0" stroke="#7A3B2A" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M31 42c-1-14 8-22 19-22s20 8 19 22z" fill="#F2F2F2"/><rect x="29" y="40" width="42" height="5" rx="2.5" fill="#F2F2F2"/><path d="M33 45c1-3 3-4 5-4" stroke="#150E0A" stroke-width="2" fill="none"/></g></svg></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:13px;">Mohammed Rahil</div>
+            <div style="color:var(--muted);font-size:11px;">@mohammed.r</div>
+          </div>
+          <button onClick="{{removeF4}}" style="background:none;border:none;color:var(--muted);font-size:11.5px;font-weight:600;padding:4px;">Remove</button>
+          <button onClick="{{blockF4}}" style="background:none;border:none;color:var(--red);font-size:11.5px;font-weight:600;padding:4px;">Block</button>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{showF5}}" hint-placeholder-val="{{true}}">
+        <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;">
+          <div style="width:38px;height:38px;flex-shrink:0;"><svg class="avt" width="38" height="38" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="firas avatar"><defs><clipPath id="a12"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#a12)"><rect width="100" height="100" fill="#F27A8C"/><circle cx="50" cy="50" r="46" fill="#fff" opacity=".12"/><path d="M18 100c2-20 14-27 32-27s30 7 32 27z" fill="#1F6F8B"/><rect x="43" y="62" width="14" height="14" fill="#E0AC82"/><ellipse cx="50" cy="46" rx="17" ry="19" fill="#E0AC82"/><circle cx="43.5" cy="46" r="2" fill="#2A1B14"/><circle cx="56.5" cy="46" r="2" fill="#2A1B14"/><path d="M44 55q6 5 12 0" stroke="#7A3B2A" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="38" cy="52" r="3" fill="#F28B82" opacity=".35"/><circle cx="62" cy="52" r="3" fill="#F28B82" opacity=".35"/><path d="M32 44c-2-16 8-24 18-24s20 8 18 24c-4-6-8-9-18-9s-14 3-18 9z" fill="#3A2619"/></g></svg></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:13px;">Firas Saad</div>
+            <div style="color:var(--muted);font-size:11px;">@firas.s</div>
+          </div>
+          <button onClick="{{removeF5}}" style="background:none;border:none;color:var(--muted);font-size:11.5px;font-weight:600;padding:4px;">Remove</button>
+          <button onClick="{{blockF5}}" style="background:none;border:none;color:var(--red);font-size:11.5px;font-weight:600;padding:4px;">Block</button>
+        </div>
+        </sc-if>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: (function(){try{return localStorage.getItem('lootcity-theme')||'dark';}catch(e){return 'dark';}})(),
+      req1: "pending", req2: "pending",
+      f1: "active", f2: "active", f3: "active", f4: "active", f5: "active",
+      addStatus: "idle", copied: false,
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    return { theme: this.state.theme,
+      showAddButton: s.addStatus === "idle",
+      showAddSent: s.addStatus === "sent",
+      sendRequest: () => this.setState({ addStatus: "sent" }),
+      copyLabel: s.copied ? "Copied" : "Copy",
+      copyColor: s.copied ? "#34D399" : "#F4F4F8",
+      copyCode: () => this.setState({ copied: true }),
+      showRequestsSection: s.req1 === "pending" || s.req2 === "pending",
+      showReq1: s.req1 === "pending",
+      acceptReq1: () => this.setState({ req1: "accepted", f1: "active" }),
+      declineReq1: () => this.setState({ req1: "declined" }),
+      showReq2: s.req2 === "pending",
+      acceptReq2: () => this.setState({ req2: "accepted" }),
+      declineReq2: () => this.setState({ req2: "declined" }),
+      showF1: s.f1 === "active",
+      removeF1: () => this.setState({ f1: "removed" }),
+      blockF1: () => this.setState({ f1: "blocked" }),
+      showF2: s.f2 === "active",
+      removeF2: () => this.setState({ f2: "removed" }),
+      blockF2: () => this.setState({ f2: "blocked" }),
+      showF3: s.f3 === "active",
+      removeF3: () => this.setState({ f3: "removed" }),
+      blockF3: () => this.setState({ f3: "blocked" }),
+      showF4: s.f4 === "active",
+      removeF4: () => this.setState({ f4: "removed" }),
+      blockF4: () => this.setState({ f4: "blocked" }),
+      showF5: s.f5 === "active",
+      removeF5: () => this.setState({ f5: "removed" }),
+      blockF5: () => this.setState({ f5: "blocked" }),
+    };
+  }
+}
+</script>
+</body>
+</html>

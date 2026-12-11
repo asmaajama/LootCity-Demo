@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Login and Verification</title>
+<script src="./react.js"></script>
+<script src="./react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+  body{margin:0}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;}
+  input{font-family:inherit;}
+  input::placeholder{color:#5A6080;}
+  input:focus{outline:2px solid var(--gold);outline-offset:1px;}
+  ::-webkit-scrollbar{display:none}
+  .app-root{--bg:#0F1113;--text:#F2F4F5;--surface:#181B1E;--surface2:#22262A;--border:rgba(255,255,255,.09);--muted:#8E979E;--gold:#2BB5A0;--purple:#2BB5A0;--blue:#5B9DFF;--green:#34E3A5;--red:#FF5C8A;--navbg:#14171A;--glow:rgba(43,181,160,.3);--xp:#E9B44C;}
+  .app-root[data-theme="light"]{--bg:#F3F5F6;--text:#14181B;--surface:#FFFFFF;--surface2:#E9EDEF;--border:rgba(0,0,0,.09);--muted:#667078;--gold:#0E8F7D;--purple:#0E8F7D;--blue:#2F5FC4;--green:#0F9F6E;--red:#D6336C;--navbg:#FFFFFF;--glow:rgba(14,143,125,.22);--xp:#B7791F;}
+
+    /* neon purple glass / HUD theme */
+  .app-root{background:var(--bg)!important;}
+
+  [style*="background: var(--surface);"]{}
+
+
+  [style*="background: var(--gold);"]{color:#04201C!important;}
+  .app-root[data-theme="light"] [style*="background: var(--gold);"]{color:#fff!important;}
+  [style*="linear-gradient(90deg, var(--gold)"]{background:var(--gold)!important;}
+
+  .app-root[data-theme="light"] [style*="color: var(--gold)"]{text-shadow:none;}
+  [style*="background: rgb(18, 20, 42)"]{background:var(--navbg)!important;border-top:1px solid var(--border)!important;}
+
+  [href="Scan.dc.html"][style*="top: -26px"]{background:var(--gold)!important;color:#04201C!important;box-shadow:0 8px 22px var(--glow)!important;}
+
+  .app-root[data-theme="light"] [style*="color: rgb(244, 244, 248)"]:not([style*="background: var(--gold);"]):not([style*="linear-gradient"]){color:var(--text)!important;}
+  .app-root[data-theme="light"] [style*="color: rgb(148, 153, 183)"]{color:var(--muted)!important;}
+  .app-root[data-theme="light"] [style*="color: rgb(255, 255, 255)"]:not([style*="background: var(--gold);"]):not([style*="linear-gradient"]):not([style*="position: absolute"]){color:var(--text);}
+  .app-root[data-theme="light"] [style*="color: rgb(217, 211, 255)"]{color:var(--text)!important;}
+  .app-root[data-theme="light"] [style*="background: rgb(32, 36, 61)"]{background:var(--surface2)!important;}
+  @keyframes lcfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes lcshine{0%{opacity:.45}50%{opacity:1}100%{opacity:.45}}
+  .lc-float{animation:lcfloat 4.2s ease-in-out infinite}
+  .lc-pulse{animation:lcshine 2.6s ease-in-out infinite}
+</style>
+<style>/*LC-NOSB*/*{scrollbar-width:none}*::-webkit-scrollbar{display:none}/*LC-LIGHT2 soft luminous light palette*/
+.app-root[data-theme="light"]{--bg:#F5FAFF;--text:#0F172A;--surface:#FFFFFF;--s2:#EAF3FC;--surface2:#EAF3FC;--line:#DCEBFA;--border:#DCEBFA;--muted:#475569;--pu:#0D9488;--pu2:#14B8A6;--purple:#0D9488;--navbg:#FFFFFF;--nav:#FFFFFF;--green:#10B981;--coral:#FF6B4A;--glow:rgba(20,184,166,.30);--blue:#2F7DD1;--gold:#0D9488;--xp:#FBBF24;background:linear-gradient(180deg,#E9F4FF 0%,#F5FAFF 45%,#FFFFFF 100%) !important;color:#0F172A}
+.app-root[data-theme="light"] .card,.app-root[data-theme="light"] .h-card,.app-root[data-theme="light"] .h-more,.app-root[data-theme="light"] .mc,.app-root[data-theme="light"] .glass,.app-root[data-theme="light"] .ex-t,.app-root[data-theme="light"] .vr,.app-root[data-theme="light"] .tr-b,.app-root[data-theme="light"] .tr-empty,.app-root[data-theme="light"] .tr-of,.app-root[data-theme="light"] .tr-ok,.app-root[data-theme="light"] .tr-v,.app-root[data-theme="light"] .wl-o,.app-root[data-theme="light"] .pf-sheet{background:#FFFFFF;border-color:#DCEBFA;box-shadow:0 8px 26px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.04)}
+.app-root[data-theme="light"] .btn.p,.app-root[data-theme="light"] .chp.on,.app-root[data-theme="light"] .h-btn,.app-root[data-theme="light"] .h-ck.on,.app-root[data-theme="light"] .mp-l,.app-root[data-theme="light"] .pf-x,.app-root[data-theme="light"] .tab.on,.app-root[data-theme="light"] .tr-btn.p,.app-root[data-theme="light"] .pf-plus,.app-root[data-theme="light"] .ok-ring{background:linear-gradient(135deg,#0D9488,#14B8A6);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(20,184,166,.28)}
+.app-root[data-theme="light"] .lvl{background:conic-gradient(#0D9488,#10B981 71%,#E1EEFB 0);box-shadow:0 0 30px rgba(20,184,166,.30)}
+.app-root[data-theme="light"] .bar{background:#E1EEFB}.app-root[data-theme="light"] .bar i,.app-root[data-theme="light"] .ok-fill{background:linear-gradient(90deg,#0D9488,#14B8A6 60%,#10B981);box-shadow:0 0 12px rgba(20,184,166,.4)}
+.app-root[data-theme="light"] .h-xp,.app-root[data-theme="light"] .h-mt{color:#0D9488;background:rgba(20,184,166,.12)}
+.app-root[data-theme="light"] svg [fill="#FF8A3D"]{fill:#FF6B4A}
+.app-root[data-theme="light"] a[href="Scan.dc.html"][style*="border-radius:999px"]{background:linear-gradient(135deg,#14B8A6,#10B981) !important;color:#fff !important;box-shadow:0 10px 28px rgba(16,185,129,.45),0 0 0 6px rgba(20,184,166,.14) !important}
+.app-root[data-theme="light"] .nv.qr{background:linear-gradient(135deg,#14B8A6,#10B981);color:#fff;box-shadow:0 8px 22px rgba(16,185,129,.35)}
+.app-root[data-theme="light"] .mp,.app-root[data-theme="light"] .mp-map{--mp-land:#E3F0FB;--mp-blk:#F5FAFF;--mp-road:#CFE3F5;--mp-lane:#fff}
+</style>
+</helmet>
+<div class="app-root" data-theme="{{theme}}" style="width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;display:flex;flex-direction:column;overflow:hidden;">
+
+  <div style="padding:40px 24px 6px;flex-shrink:0;">
+    <sc-if value="{{showVerify}}" hint-placeholder-val="{{false}}">
+      <button onClick="{{goBack}}" aria-label="Back to sign in" style="background:none;border:none;padding:0;margin-bottom:16px;color:var(--muted);display:inline-flex;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </button>
+    </sc-if>
+    <div style="display:flex;align-items:center;gap:9px;">
+      <div style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="44" height="44" viewBox="20 20 216 216" xmlns="http://www.w3.org/2000/svg"><g color="#2BB5A0" fill="#2BB5A0"><g transform="translate(46 46) rotate(-4) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path fill-rule="evenodd" d="M12 22s7-7.5 7-13a7 7 0 10-14 0c0 5.5 7 13 7 13zm0-16a3 3 0 110 6 3 3 0 010-6z"/></g><g transform="translate(46 87) rotate(3) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path fill-rule="evenodd" d="M7 2.5h10a2 2 0 012 2v15a2 2 0 01-2 2H7a2 2 0 01-2-2v-15a2 2 0 012-2zm5 5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></g><g transform="translate(46 128) rotate(-3) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path fill-rule="evenodd" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 5l1.5 3.1 3.4.5-2.5 2.4.6 3.4L12 14.8l-3 1.6.6-3.4-2.5-2.4 3.4-.5z"/></g><g transform="translate(46 169) rotate(4) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M4 9h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M17 10.5h1.5a2.5 2.5 0 010 5H16.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 3.2c-1 1 1 2 0 3.2M12 3.2c-1 1 1 2 0 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g transform="translate(46 210) rotate(-2) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M7 3h10v5a5 5 0 01-10 0z"/><path d="M7 5H4.5a3 3 0 003 4M17 5h2.5a3 3 0 01-3 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M11 13h2v4h-2zM8 18.5h8v2.5H8z"/></g><g transform="translate(87 210) rotate(3) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M7 3h10l4 5H3z"/><path d="M3 8h18l-9 13z" fill-opacity=".8"/></g><g transform="translate(128 210) rotate(-4) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></g><g transform="translate(169 210) rotate(4) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path fill-rule="evenodd" d="M3 7a2 2 0 012-2h14a2 2 0 012 2v2.5a2.5 2.5 0 000 5V17a2 2 0 01-2 2H5a2 2 0 01-2-2v-2.5a2.5 2.5 0 000-5zm11 .5v2h1.5v-2zm0 3.5v2h1.5v-2zm0 3.5v2h1.5v-2z"/></g><g transform="translate(210 210) rotate(-3) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M3 11V9.5A5.5 5.5 0 018.5 4h7A5.5 5.5 0 0121 9.5V11z"/><path d="M3 12.5h18V19a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><rect x="10.3" y="10" width="3.4" height="5" rx=".9" fill="#0F1113" style="fill:var(--bg,#0F1113)"/></g></g></svg>
+      </div>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;">LootCity</span>
+    </div>
+  </div>
+
+  <div style="flex:1;overflow-y:auto;padding:14px 24px 24px;">
+
+    <sc-if value="{{showLogin}}" hint-placeholder-val="{{true}}">
+      <div style="margin-bottom:20px;">
+        <div style="font-family:'Space Grotesk';font-weight:600;font-size:20px;margin-bottom:4px;">Sign in</div>
+        <div style="color:var(--muted);font-size:13px;">Enter your details to continue</div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 16px;margin-bottom:22px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:32px;height:32px;border-radius:9px;background:rgba(43,181,160,0.14);display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="12" r="2"></circle><path d="M15 10h3M15 14h3"></path></svg>
+          </div>
+          <span style="font-size:13px;">Continuing as <strong>{{roleLabel}}</strong></span>
+        </div>
+        <a href="Welcome.dc.html" style="color:var(--gold);font-size:12px;font-weight:600;">Switch</a>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:22px;">
+        <div>
+          <label for="loginid" style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;">Email or phone</label>
+          <input id="loginid" type="text" placeholder="player@lootcity.sa" style="width:100%;box-sizing:border-box;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:#F4F4F8;font-size:14px;">
+        </div>
+        <div>
+          <label for="loginpw" style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;">Password</label>
+          <input id="loginpw" type="password" placeholder="••••••••" style="width:100%;box-sizing:border-box;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:#F4F4F8;font-size:14px;">
+        </div>
+      </div>
+
+      <button onClick="{{goVerify}}" style="width:100%;background:var(--gold);color:#171A2E;font-family:'Space Grotesk';font-weight:700;font-size:15px;padding:15px;border-radius:14px;border:none;margin-bottom:16px;">Continue as {{roleLabel}}</button>
+
+      <a href="ForgotPassword.dc.html" style="display:block;text-align:center;color:var(--muted);font-size:12.5px;margin-bottom:10px;">Forgot password?</a>
+      <div style="text-align:center;color:var(--muted);font-size:12.5px;">New to LootCity? <a href="CreateAccount.dc.html" style="color:var(--gold);font-weight:600;">Create account</a></div>
+    </sc-if>
+
+    <sc-if value="{{showVerify}}" hint-placeholder-val="{{false}}">
+      <div style="margin-bottom:22px;">
+        <div style="font-family:'Space Grotesk';font-weight:600;font-size:20px;margin-bottom:4px;">Verify it's you</div>
+        <div style="color:var(--muted);font-size:13px;line-height:1.5;">Enter the 6-digit code we sent to confirm your {{roleLabel}} sign-in</div>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:space-between;margin-bottom:24px;">
+        <div style="width:44px;height:52px;border-radius:12px;background:var(--surface);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:20px;">2</div>
+        <div style="width:44px;height:52px;border-radius:12px;background:var(--surface);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:20px;">4</div>
+        <div style="width:44px;height:52px;border-radius:12px;background:var(--surface);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:20px;">7</div>
+        <div style="width:44px;height:52px;border-radius:12px;background:var(--surface);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:20px;">1</div>
+        <div style="width:44px;height:52px;border-radius:12px;background:var(--surface);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:20px;">9</div>
+        <div style="width:44px;height:52px;border-radius:12px;background:var(--surface);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:20px;">6</div>
+      </div>
+
+      <a href="{{continueHref}}" style="display:block;text-align:center;width:100%;box-sizing:border-box;background:var(--gold);color:#171A2E;font-family:'Space Grotesk';font-weight:700;font-size:15px;padding:15px;border-radius:14px;margin-bottom:16px;">Verify &amp; continue</a>
+
+      <button onClick="{{resend}}" style="display:block;margin:0 auto;background:none;border:none;color:{{resendColor}};font-size:12.5px;">{{resendText}}</button>
+    </sc-if>
+
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let role = "player";
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const r = params.get("role");
+      if (r === "player" || r === "merchant") role = r;
+    } catch (e) {}
+    this.state = { theme: (function(){try{return localStorage.getItem('lootcity-theme')||'dark';}catch(e){return 'dark';}})(), step: "login", role, resent: false };
+  }
+  renderVals() {
+    const { step, role, resent } = this.state;
+    const isLogin = step === "login";
+    const roleLabels = { player: "Player", merchant: "Merchant" };
+    const continueHref = role === "merchant" ? "portal.html" : "Main.dc.html";
+    return { theme: this.state.theme,
+      showLogin: isLogin,
+      showVerify: !isLogin,
+      roleLabel: roleLabels[role],
+      continueHref,
+      resendText: resent ? "Code sent again" : "Resend code",
+      resendColor: resent ? "#34D399" : "#9499B7",
+      goVerify: () => this.setState({ step: "verify" }),
+      goBack: () => this.setState({ step: "login", resent: false }),
+      resend: () => this.setState({ resent: true }),
+    };
+  }
+}
+</script>
+</body>
+</html>

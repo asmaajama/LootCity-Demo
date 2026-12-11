@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LootCity UI/UX demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10121c;color:#e8e8f0;font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+header{padding:16px 20px 8px;text-align:center}h1{font-size:18px;margin:0 0 4px}p{margin:0;color:#9499b7;font-size:13px}
+nav{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap;justify-content:center;align-items:center}
+button,select{background:#1c2033;color:#e8e8f0;border:1px solid #2a2f4a;border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer;font-family:inherit}
+select{max-width:280px}button.on{background:#2BB5A0;color:#10121c;border-color:#4C9C93;font-weight:600}
+.seg{display:inline-flex;background:#1c2033;border:1px solid #2a2f4a;border-radius:999px;padding:3px}.seg button{border:0;background:none;padding:6px 14px}.seg button.on{background:#2BB5A0;color:#0b0d0e}
+#wrap{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:8px 12px 28px;max-width:100%;width:100%;overflow:auto}
+#dev{max-width:100%}
+iframe{border:1px solid #2a2f4a;border-radius:24px;background:#0F1113;width:390px;height:844px;max-width:100%;display:block}
+iframe.wide{border-radius:12px}
+#bar,#side{display:none}
+/* laptop mode */
+body.lap #dev{width:min(1240px,100%);border:1px solid #2a2f4a;border-radius:16px;overflow:hidden;background:#0d0f1f;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+body.lap #bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#1a1d2e;border-bottom:1px solid #2a2f4a}
+#bar i{width:11px;height:11px;border-radius:50%;background:#3a3f5c}#bar i:nth-child(1){background:#ff5f57}#bar i:nth-child(2){background:#febc2e}#bar i:nth-child(3){background:#28c840}
+#url{flex:1;margin:0 12px;background:#10121c;border-radius:8px;padding:5px 12px;font-size:12px;color:#9499b7;text-align:center}
+body.lap #stage{display:flex;align-items:center;justify-content:center;gap:56px;padding:22px;background:radial-gradient(700px 400px at 20% 0%,rgba(43,181,160,.22),transparent 60%),radial-gradient(600px 400px at 100% 100%,rgba(76,156,147,.22),transparent 60%),#0b0d0e}
+body.lap #stage.pt iframe{border-radius:24px}
+body.lap #stage.full{display:block;padding:0}body.lap #stage.full iframe{width:100%;border:0;border-radius:0}
+body.lap #side{display:block;max-width:360px;color:#e8e8f0}
+#side h2{font-size:30px;line-height:1.1;margin:0 0 12px;font-family:'Space Grotesk',Inter,sans-serif}#side p{font-size:14px;line-height:1.6;color:#b9b4d9;margin-bottom:18px}
+#side li{margin:0 0 8px;font-size:13.5px;color:#d9d3ff}#side ul{padding-left:18px;margin:0 0 20px}
+#side .qr{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(181,123,255,.3);border-radius:16px;padding:12px;font-size:12px;color:#b9b4d9}
+body.fs header{display:none}body.fs nav{margin:6px 0}body.fs #wrap{padding:0 6px 6px}
+</style></head><body>
+<header><h1>LootCity UI/UX demo</h1><p>Click through it like the real app. Pick Player or Merchant on the welcome screen, any code works for verification.</p></header>
+<nav><select id="pg" aria-label="Pages"><option value="">Jump to a page…</option></select><button id="b1" class="on">Player app</button><button id="b2">Merchant dashboard</button><button id="b3">Restart</button><span class="seg" role="group" aria-label="Device"><button id="d1" class="on">Phone</button><button id="d2">Laptop</button></span><button id="b4">Full screen</button></nav>
+<div id="wrap"><div id="dev"><div id="bar"><i></i><i></i><i></i><div id="url">app.lootcity.sa</div></div><div id="stage"><div id="side"><h2>LootCity in your browser</h2><p>On a laptop, LootCity runs as a web app. Nothing to install. Players open it from a venue poster or a link.</p><ul><li>Check in with the venue QR</li><li>Collect cards and badges</li><li>Trade and climb the leaderboard</li></ul><div class="qr"><svg width="64" height="64" viewBox="0 0 21 21" id="qrs"></svg><span>Scan to open the same app on your phone</span></div></div><iframe id="f" src="Welcome.dc.html" title="LootCity prototype"></iframe></div></div></div>
+<script>
+var f=document.getElementById('f'),b1=document.getElementById('b1'),b2=document.getElementById('b2'),st=document.getElementById('stage'),FS=false,LAP=false,cur='Welcome.dc.html';var WM={"Welcome": "welcome", "Login": "login", "CreateAccount": "create", "ForgotPassword": "forgot", "Interests": "interests", "GuestStart": "guest", "AccountLocked": "locked", "OfflineError": "offline", "Main": "home", "Explore": "venues", "CheckInNoDrop": "nodrop", "VenueSearch": "search", "Map": "map", "VenueDetail": "venue/v1", "WriteReview": "review", "Leaderboard": "ranks", "Trade": "trade", "ProposeTrade": "propose/v1", "TradeShop": "shop/v1", "Inventory": "inventory", "CardDetail": "card/c1", "SetDetail": "set/f", "Badges": "badges", "Wallet": "wallet", "CouponDetail": "coupon/p1", "Scan": "scan", "CheckIn": "success", "CheckInFailed": "failed", "Notifications": "notifications", "Friends": "friends", "Profile": "profile", "Settings": "settings", "Account": "account", "ChangePassword": "password", "HelpSupport": "help", "About": "about", "Terms": "terms", "PrivacyPolicy": "privacy", "Agreement": "agreement"},WI={};for(var k in WM)if(!WI[WM[k]])WI[WM[k]]=k+'.dc.html';
+var LR=["welcome", "login", "create", "forgot", "interests", "guest", "locked", "offline", "home", "venues", "search", "map", "venue/v1", "review", "ranks", "trade", "shop/v1", "propose/v1", "success", "inventory", "card/c1", "set/f", "badges", "wallet", "coupon/p1", "scan", "failed", "notifications", "friends", "profile", "settings", "account", "password", "help", "about", "terms", "privacy", "agreement"];
+function wr(u){var m=/^([A-Za-z]+)\.dc\.html/.exec(u);var r=m&&WM[m[1]];var q=/[?&]v=(v\d+)/.exec(u);if(r&&q&&r.indexOf('/')>0)r=r.split('/')[0]+'/'+q[1];return r}
+function nav(u){var r=LAP&&wr(u);if(r){cur='web.html';f.src='web.html#/'+r}else{cur=u;f.src=u}}
+(function(){var h=7,r='',n=21;function q(){h=(h*1664525+1013904223)>>>0;return h/4294967296}for(var y=0;y<n;y++)for(var x=0;x<n;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if(q()>.5)r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#fff"/>'}function fp(x,y){return '<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#fff"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#0b0d0e"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#fff"/>'}document.getElementById('qrs').innerHTML=r+fp(0,0)+fp(14,0)+fp(0,14)})();
+function isWide(p){return /(^|\/)(portal|web)\/|MerchantPortal-|LP[0-9]+\.dc/.test(p)}
+function fit(){var pu='',wide=false;try{pu=f.contentWindow.location.pathname}catch(e){pu=cur}
+ if(isWide(pu)){wide=true;f.style.width='100%';f.style.maxWidth='none';f.style.height=Math.max(600,innerHeight-(FS?64:LAP?150:120))+'px';f.style.zoom='';f.className='wide';var pw=/(^|\/)web\/|LP[0-9]+\.dc/.test(pu);b1.className=pw?'on':'';b2.className=pw?'':'on'}
+ else{try{var d=f.contentDocument,r=d.querySelector('.app-root')||d.body;var w=r.scrollWidth;if(w>400){wide=true;f.style.zoom='';f.style.width=Math.min(w,1280)+'px';f.style.height=Math.max(r.scrollHeight,820)+'px';f.className='wide'}else{f.style.width='390px';f.style.height='844px';f.className=''}}catch(e){f.style.width='390px';f.style.height='844px';f.className=''}
+  var m=/(Merchant|BusinessProfile|CardsStudio|EventsCampaigns|MerchantAnalytics|MerchantCommunity)\.dc\.html/.test(pu);b1.className=m?'':'on';b2.className=m?'on':'';
+  var z=1;if(FS)z=(innerHeight-(LAP?150:70))/844;else if(LAP)z=Math.min(1,(innerHeight-190)/844);f.style.zoom=wide?'':Math.max(.5,z);}
+ st.className=LAP?(wide?'full':'pt'):'';document.getElementById('side').style.display=(LAP&&!wide)?'block':'none';document.getElementById('url').textContent='app.lootcity.sa'+(wide&&/portal/.test(pu)?'/merchant':'')}
+f.addEventListener('load',function(){fit();setTimeout(fit,600)});addEventListener('resize',fit);
+b1.onclick=function(){nav('Main.dc.html')};b2.onclick=function(){nav('portal.html')};document.getElementById('b3').onclick=function(){nav('Welcome.dc.html')};
+function dev(l){var was=LAP;if(l&&!was){var r=wr(cur);if(r){cur='web.html';f.src='web.html#/'+r}}else if(!l&&was&&/web\/index/.test(cur+(function(){try{return f.contentWindow.location.pathname}catch(e){return ''}})())){var hs='';try{hs=f.contentWindow.location.hash.replace(/^#\//,'')}catch(e){}var hp=hs.split('/');cur=WI[hs]||(WI[hp[0]+'/v1']?WI[hp[0]+'/v1']+(hp[1]?'?v='+hp[1]:''):'Main.dc.html');f.src=cur}LAP=l;document.body.classList.toggle('lap',l);document.getElementById('d1').className=l?'':'on';document.getElementById('d2').className=l?'on':'';fit()}
+document.getElementById('d1').onclick=function(){dev(false)};document.getElementById('d2').onclick=function(){dev(true)};
+document.getElementById('b4').onclick=function(){FS=!FS;document.body.classList.toggle('fs',FS);this.textContent=FS?'Exit full screen':'Full screen';try{if(FS)document.documentElement.requestFullscreen();else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}fit()};
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&FS){FS=false;document.body.classList.remove('fs');document.getElementById('b4').textContent='Full screen';fit()}});
+fetch('canvas.json').then(function(r){return r.json()}).then(function(c){var s=document.getElementById('pg'),g1=document.createElement('optgroup'),g2=document.createElement('optgroup'),g3=document.createElement('optgroup');g3.label='Player app, laptop layout';g1.label='Player app (phone)';g2.label='Merchant and admin portal';c.artboards.forEach(function(a){var o=document.createElement('option');o.value=a.file;o.textContent=a.title.replace(/^Merchant · /,'');(/MerchantPortal-/.test(a.file)?g2:/^LP/.test(a.file)?g3:g1).appendChild(o)});s.appendChild(g1);s.appendChild(g3);s.appendChild(g2);s.onchange=function(){var v=s.value;if(!v)return;if(/^LP/.test(v)){var o=s.options[s.selectedIndex];var t=o.textContent;var i=parseInt(v.slice(2),10)-1;if(!LAP)dev(true);cur='web.html';f.src='web.html#/'+LR[i]}else nav(v)}}).catch(function(){});
+if(/[?&]device=laptop/.test(location.search))dev(true);
+</script></body></html>

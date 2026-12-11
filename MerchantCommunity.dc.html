@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Community &amp; Reviews</title>
+<script src="./react.js"></script>
+<script src="./react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+  body{margin:0;background:#0D0F1F;}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;}
+  textarea,input{font-family:inherit;}
+  .app-root{--bg:#06040F;--text:#F6F3FF;--surface:rgba(34,24,66,0.58);--surface2:rgba(62,44,118,0.5);--border:rgba(176,123,255,0.24);--muted:#A89CCB;--gold:#B57BFF;--purple:#8B5CF6;--blue:#5B9DFF;--green:#34E3A5;--red:#FF5C8A;--navbg:rgba(14,9,32,0.84);--glow:rgba(168,85,247,0.55);}
+  .app-root[data-theme="light"]{--bg:#F3EEFF;--text:#1A1033;--surface:rgba(255,255,255,0.74);--surface2:rgba(233,222,255,0.85);--border:rgba(124,58,237,0.2);--muted:#6A5E8C;--gold:#7C3AED;--purple:#6D28D9;--blue:#2F5FC4;--green:#0F9F6E;--red:#D6336C;--navbg:rgba(255,255,255,0.88);--glow:rgba(124,58,237,0.32);}
+
+    /* neon purple glass / HUD theme */
+  .app-root{background:radial-gradient(520px 300px at 88% -6%,rgba(168,85,247,.34),transparent 62%),radial-gradient(460px 320px at -12% 104%,rgba(76,156,147,.2),transparent 60%),linear-gradient(rgba(181,123,255,.05) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(181,123,255,.05) 1px,transparent 1px) 0 0/26px 26px,var(--bg)!important;}
+  .app-root[data-theme="light"]{background:radial-gradient(520px 300px at 88% -6%,rgba(168,85,247,.22),transparent 62%),radial-gradient(460px 320px at -12% 104%,rgba(76,156,147,.14),transparent 60%),linear-gradient(rgba(124,58,237,.05) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(124,58,237,.05) 1px,transparent 1px) 0 0/26px 26px,var(--bg)!important;}
+  [style*="background: var(--surface);"]{backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:0 10px 30px rgba(4,0,18,.38),inset 0 1px 0 rgba(255,255,255,.08);}
+  [style*="background: var(--surface2);"]{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+  .app-root[data-theme="light"] [style*="background: var(--surface);"]{box-shadow:0 8px 24px rgba(88,44,170,.13),inset 0 1px 0 rgba(255,255,255,.9);}
+  [style*="background: var(--gold);"]{background:linear-gradient(135deg,#D3A8FF 0%,#A262F7 52%,#7C3AED 100%)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 22px var(--glow);}
+  [style*="linear-gradient(90deg, var(--gold)"]{background:linear-gradient(90deg,#7C3AED,#B57BFF 62%,#F2CCFF)!important;box-shadow:0 0 14px var(--glow);}
+  [style*="color: var(--gold)"]{text-shadow:0 0 12px rgba(181,123,255,.38);}
+  .app-root[data-theme="light"] [style*="color: var(--gold)"]{text-shadow:none;}
+  [style*="background: rgb(18, 20, 42)"]{background:var(--navbg)!important;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-top:1px solid var(--border)!important;box-shadow:0 -12px 34px rgba(4,0,18,.32);}
+  .app-root[data-theme="light"] [style*="background: rgb(18, 20, 42)"]{box-shadow:0 -10px 30px rgba(88,44,170,.14);}
+  [href="Scan.dc.html"][style*="top: -26px"]{background:linear-gradient(135deg,#E0BFFF,#A262F7 55%,#6D28D9)!important;color:#fff!important;box-shadow:0 0 0 6px rgba(168,85,247,.16),0 0 30px 6px var(--glow),inset 0 2px 6px rgba(255,255,255,.4)!important;}
+  [style*="border: 1.5px solid var(--gold)"],[style*="border: 2px solid var(--gold)"]{box-shadow:0 0 16px rgba(181,123,255,.35),inset 0 0 12px rgba(181,123,255,.12);}
+  .app-root[data-theme="light"] [style*="color: rgb(244, 244, 248)"]:not([style*="background: var(--gold);"]):not([style*="linear-gradient"]){color:var(--text)!important;}
+  .app-root[data-theme="light"] [style*="color: rgb(148, 153, 183)"]{color:var(--muted)!important;}
+  .app-root[data-theme="light"] [style*="color: rgb(255, 255, 255)"]:not([style*="background: var(--gold);"]):not([style*="linear-gradient"]):not([style*="position: absolute"]){color:var(--text);}
+  .app-root[data-theme="light"] [style*="color: rgb(217, 211, 255)"]{color:var(--text)!important;}
+  .app-root[data-theme="light"] [style*="background: rgb(32, 36, 61)"]{background:var(--surface2)!important;}
+  @keyframes lcfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes lcshine{0%{opacity:.45}50%{opacity:1}100%{opacity:.45}}
+  .lc-float{animation:lcfloat 4.2s ease-in-out infinite}
+  .lc-pulse{animation:lcshine 2.6s ease-in-out infinite}
+</style>
+</helmet>
+<div class="app-root" data-theme="{{theme}}" style="width:100%;min-height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;">
+  <div style="max-width:1200px;margin:0 auto;width:100%;padding:36px 40px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px;">
+
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="44" height="44" viewBox="20 20 216 216" xmlns="http://www.w3.org/2000/svg"><g color="#2BB5A0" fill="#2BB5A0"><g transform="translate(46 46) rotate(-4) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path fill-rule="evenodd" d="M12 22s7-7.5 7-13a7 7 0 10-14 0c0 5.5 7 13 7 13zm0-16a3 3 0 110 6 3 3 0 010-6z"/></g><g transform="translate(46 87) rotate(3) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path fill-rule="evenodd" d="M7 2.5h10a2 2 0 012 2v15a2 2 0 01-2 2H7a2 2 0 01-2-2v-15a2 2 0 012-2zm5 5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></g><g transform="translate(46 128) rotate(-3) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path fill-rule="evenodd" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 5l1.5 3.1 3.4.5-2.5 2.4.6 3.4L12 14.8l-3 1.6.6-3.4-2.5-2.4 3.4-.5z"/></g><g transform="translate(46 169) rotate(4) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M4 9h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M17 10.5h1.5a2.5 2.5 0 010 5H16.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 3.2c-1 1 1 2 0 3.2M12 3.2c-1 1 1 2 0 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g transform="translate(46 210) rotate(-2) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M7 3h10v5a5 5 0 01-10 0z"/><path d="M7 5H4.5a3 3 0 003 4M17 5h2.5a3 3 0 01-3 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M11 13h2v4h-2zM8 18.5h8v2.5H8z"/></g><g transform="translate(87 210) rotate(3) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M7 3h10l4 5H3z"/><path d="M3 8h18l-9 13z" fill-opacity=".8"/></g><g transform="translate(128 210) rotate(-4) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></g><g transform="translate(169 210) rotate(4) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path fill-rule="evenodd" d="M3 7a2 2 0 012-2h14a2 2 0 012 2v2.5a2.5 2.5 0 000 5V17a2 2 0 01-2 2H5a2 2 0 01-2-2v-2.5a2.5 2.5 0 000-5zm11 .5v2h1.5v-2zm0 3.5v2h1.5v-2zm0 3.5v2h1.5v-2z"/></g><g transform="translate(210 210) rotate(-3) scale(1.95) translate(-12 -12)" fill="#2BB5A0"><path d="M3 11V9.5A5.5 5.5 0 018.5 4h7A5.5 5.5 0 0121 9.5V11z"/><path d="M3 12.5h18V19a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><rect x="10.3" y="10" width="3.4" height="5" rx=".9" fill="#0F1113" style="fill:var(--bg,#0F1113)"/></g></g></svg>
+        </div>
+        <div>
+          <div style="font-family:'Space Grotesk';font-weight:700;font-size:17px;line-height:1.1;">LootCity for Merchants</div>
+          <div style="display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12.5px;margin-top:3px;">
+            Corniche Perks Café
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:6px;">
+      <a href="Merchant.dc.html" style="padding:9px 16px;border-radius:9px;font-weight:600;font-size:12.5px;color:var(--muted);">Dashboard</a>
+      <a href="BusinessProfile.dc.html" style="padding:9px 16px;border-radius:9px;font-weight:600;font-size:12.5px;color:var(--muted);">Business Profile</a>
+      <a href="CardsStudio.dc.html" style="padding:9px 16px;border-radius:9px;font-weight:600;font-size:12.5px;color:var(--muted);">Cards Studio</a>
+      <a href="EventsCampaigns.dc.html" style="padding:9px 16px;border-radius:9px;font-weight:600;font-size:12.5px;color:var(--muted);">Events &amp; Campaigns</a>
+      <a href="MerchantAnalytics.dc.html" style="padding:9px 16px;border-radius:9px;font-weight:600;font-size:12.5px;color:var(--muted);">Analytics &amp; AI</a>
+      <a href="MerchantCommunity.dc.html" style="padding:9px 16px;border-radius:9px;font-weight:600;font-size:12.5px;background:var(--gold);color:#171A2E;">Community</a>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:24px;">
+
+      <div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px;">
+
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;">
+          <div style="font-family:'Space Grotesk';font-weight:600;font-size:15px;margin-bottom:14px;">Post an announcement or challenge</div>
+          <textarea rows="3" placeholder="Share news, a new card drop, or a challenge with your customers…" style="width:100%;box-sizing:border-box;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;color:#F4F4F8;font-size:13.5px;line-height:1.5;resize:none;margin-bottom:12px;"></textarea>
+          <button onClick="{{postAnnouncement}}" style="background:var(--gold);color:#171A2E;font-family:'Space Grotesk';font-weight:700;font-size:13px;padding:11px 20px;border-radius:11px;border:none;">Post to customers</button>
+
+          <sc-if value="{{showPosted}}" hint-placeholder-val="{{false}}">
+          <div style="margin-top:16px;display:flex;align-items:flex-start;gap:12px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px;">
+            <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;filter:drop-shadow(0 0 7px rgba(76,155,255,.65));"><defs><linearGradient id="fr25" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A5E3FF"/><stop offset=".5" stop-color="#4C9BFF"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient><radialGradient id="bg25" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#1E40AF"/><stop offset="1" stop-color="#040B24"/></radialGradient><linearGradient id="em25" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#A5E3FF"/><stop offset="1" stop-color="#4C9BFF"/></linearGradient><linearGradient id="sh25" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="gl25" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="cp25"><rect x="0" y="0" width="64" height="64" rx="14"/></clipPath></defs><path d="M32 2.5L58 17.5v29L32 61.5 6 46.5v-29z" fill="url(#fr25)"/><path d="M32 8L53.5 20v24L32 56 10.5 44V20z" fill="url(#bg25)"/><path d="M32 8L53.5 20v24L32 56 10.5 44V20z" fill="none" stroke="#fff" stroke-opacity=".28"/><circle cx="32" cy="32" r="14" fill="rgb(76,155,255)" opacity=".3"/><g transform="translate(32 32) scale(1.2) translate(-12 -12)" fill="url(#em25)" color="#fff" filter="url(#gl25)"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8L20.2 7.2M9.5 4L12 6.2 14.5 4M9.5 20l2.5-2.2 2.5 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><path d="M32 2.5L58 17.5 32 33 6 17.5z" fill="#fff" opacity=".16"/></svg>
+            <div>
+              <div style="font-weight:600;font-size:13px;margin-bottom:2px;">Corniche Perks Café <span style="color:var(--muted);font-weight:400;font-size:11px;">· just now</span></div>
+              <div style="color:var(--muted);font-size:12.5px;line-height:1.4;">New Winter Brew card just dropped — check in this week to grab one before it's gone!</div>
+            </div>
+          </div>
+          </sc-if>
+        </div>
+
+        <div>
+          <div style="font-family:'Space Grotesk';font-weight:600;font-size:15px;margin-bottom:14px;">Venue reviews</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-weight:600;font-size:13px;">@walae.d</span>
+                <div style="display:flex;gap:1px;color:var(--gold);">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                </div>
+              </div>
+              <div style="color:var(--muted);font-size:12.5px;line-height:1.5;margin-bottom:10px;">Great spot to study — quiet corner seating and the oat milk latte is excellent.</div>
+
+              <sc-if value="{{showReply1Form}}" hint-placeholder-val="{{false}}">
+              <button onClick="{{openReply1}}" style="background:none;border:none;color:var(--gold);font-size:12px;font-weight:600;">Reply</button>
+              </sc-if>
+              <sc-if value="{{showReply1Box}}" hint-placeholder-val="{{true}}">
+              <div style="display:flex;gap:8px;">
+                <input placeholder="Write a reply…" style="flex:1;box-sizing:border-box;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px 10px;color:#F4F4F8;font-size:12.5px;">
+                <button onClick="{{sendReply1}}" style="background:var(--gold);color:#171A2E;font-weight:700;font-size:12px;padding:8px 14px;border-radius:9px;border:none;white-space:nowrap;">Post reply</button>
+              </div>
+              </sc-if>
+              <sc-if value="{{showReply1Sent}}" hint-placeholder-val="{{false}}">
+              <div style="display:flex;gap:10px;background:var(--surface2);border-radius:10px;padding:10px 12px;margin-top:4px;">
+                <span style="font-weight:600;font-size:11.5px;color:var(--gold);flex-shrink:0;">Corniche Perks Café</span>
+                <span style="font-size:11.5px;color:var(--muted);">Thank you for the kind words — see you again soon!</span>
+              </div>
+              </sc-if>
+            </div>
+
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-weight:600;font-size:13px;">@yousef.j</span>
+                <div style="display:flex;gap:1px;color:var(--gold);">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                </div>
+              </div>
+              <div style="color:var(--muted);font-size:12.5px;line-height:1.5;margin-bottom:10px;">Good coffee but wifi dropped twice during my last visit — worth a look.</div>
+
+              <sc-if value="{{showReply2Form}}" hint-placeholder-val="{{true}}">
+              <button onClick="{{openReply2}}" style="background:none;border:none;color:var(--gold);font-size:12px;font-weight:600;">Reply</button>
+              </sc-if>
+              <sc-if value="{{showReply2Box}}" hint-placeholder-val="{{false}}">
+              <div style="display:flex;gap:8px;">
+                <input placeholder="Write a reply…" style="flex:1;box-sizing:border-box;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px 10px;color:#F4F4F8;font-size:12.5px;">
+                <button onClick="{{sendReply2}}" style="background:var(--gold);color:#171A2E;font-weight:700;font-size:12px;padding:8px 14px;border-radius:9px;border:none;white-space:nowrap;">Post reply</button>
+              </div>
+              </sc-if>
+              <sc-if value="{{showReply2Sent}}" hint-placeholder-val="{{false}}">
+              <div style="display:flex;gap:10px;background:var(--surface2);border-radius:10px;padding:10px 12px;margin-top:4px;">
+                <span style="font-weight:600;font-size:11.5px;color:var(--gold);flex-shrink:0;">Corniche Perks Café</span>
+                <span style="font-size:11.5px;color:var(--muted);">Thanks for flagging — we've upgraded our router, let us know if it happens again!</span>
+              </div>
+              </sc-if>
+            </div>
+
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-weight:600;font-size:13px;">@basma.k</span>
+                <div style="display:flex;gap:1px;color:var(--gold);">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.4 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.8 7.1-.7z"></path></svg>
+                </div>
+              </div>
+              <div style="color:var(--muted);font-size:12.5px;line-height:1.5;margin-bottom:10px;">The Tuesday slow-hour boost is great — got a bonus card for working here in the afternoon.</div>
+
+              <sc-if value="{{showReply3Form}}" hint-placeholder-val="{{true}}">
+              <button onClick="{{openReply3}}" style="background:none;border:none;color:var(--gold);font-size:12px;font-weight:600;">Reply</button>
+              </sc-if>
+              <sc-if value="{{showReply3Box}}" hint-placeholder-val="{{false}}">
+              <div style="display:flex;gap:8px;">
+                <input placeholder="Write a reply…" style="flex:1;box-sizing:border-box;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px 10px;color:#F4F4F8;font-size:12.5px;">
+                <button onClick="{{sendReply3}}" style="background:var(--gold);color:#171A2E;font-weight:700;font-size:12px;padding:8px 14px;border-radius:9px;border:none;white-space:nowrap;">Post reply</button>
+              </div>
+              </sc-if>
+              <sc-if value="{{showReply3Sent}}" hint-placeholder-val="{{false}}">
+              <div style="display:flex;gap:10px;background:var(--surface2);border-radius:10px;padding:10px 12px;margin-top:4px;">
+                <span style="font-weight:600;font-size:11.5px;color:var(--gold);flex-shrink:0;">Corniche Perks Café</span>
+                <span style="font-size:11.5px;color:var(--muted);">So glad it's working for you — see you next Tuesday!</span>
+              </div>
+              </sc-if>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div style="flex:1 1 280px;min-width:0;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;position:sticky;top:24px;">
+          <div style="font-family:'Space Grotesk';font-weight:600;font-size:15px;margin-bottom:14px;">Overview</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="color:var(--muted);font-size:12.5px;">Average rating</span>
+              <span style="font-weight:700;font-size:13.5px;">4.6 ★</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="color:var(--muted);font-size:12.5px;">Total reviews</span>
+              <span style="font-weight:700;font-size:13.5px;">86</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="color:var(--muted);font-size:12.5px;">Reply rate</span>
+              <span style="font-weight:700;font-size:13.5px;">78%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: (function(){try{return localStorage.getItem('lootcity-theme')||'dark';}catch(e){return 'dark';}})(), posted: false, reply1: "idle", reply2: "idle", reply3: "idle" };
+  }
+  renderVals() {
+    const s = this.state;
+    return { theme: this.state.theme,
+      showPosted: s.posted,
+      postAnnouncement: () => this.setState({ posted: true }),
+
+      showReply1Form: s.reply1 === "idle",
+      showReply1Box: s.reply1 === "open",
+      showReply1Sent: s.reply1 === "sent",
+      openReply1: () => this.setState({ reply1: "open" }),
+      sendReply1: () => this.setState({ reply1: "sent" }),
+
+      showReply2Form: s.reply2 === "idle",
+      showReply2Box: s.reply2 === "open",
+      showReply2Sent: s.reply2 === "sent",
+      openReply2: () => this.setState({ reply2: "open" }),
+      sendReply2: () => this.setState({ reply2: "sent" }),
+
+      showReply3Form: s.reply3 === "idle",
+      showReply3Box: s.reply3 === "open",
+      showReply3Sent: s.reply3 === "sent",
+      openReply3: () => this.setState({ reply3: "open" }),
+      sendReply3: () => this.setState({ reply3: "sent" }),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # LootCity: Gamified Municipal Discovery Engine
 
-**Accepted for the AI Day Poster Exhibition, Effat University**
+**Selected to present at the AI Day Poster Exhibition, Effat University**
 
 LootCity is a zero-install Progressive Web App that turns visits to local cafés, shops and cultural sites into a collecting game. Players check in at partner venues with GPS and a rotating QR code, earn XP and collectible cards, complete card sets to earn badges and coupons, trade with other players and redeem real perks. Partner merchants fund the perks and see analytics on verified visits and redemptions.
 
